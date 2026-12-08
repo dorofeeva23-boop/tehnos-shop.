@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>TEHNOS — Каталог</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin:0; padding:22px 16px 36px; font-family:Arial,sans-serif; background:#f4f5f7; color:#171923; }
+    .wrap { max-width:560px; margin:0 auto; }
+    header { text-align:center; padding:12px 0 22px; }
+    header h1 { margin:0; letter-spacing:4px; font-size:30px; }
+    header p { color:#6b7280; margin:8px 0 0; font-size:14px; }
+    .search { width:100%; padding:14px 16px; border:1px solid #e1e3e8; border-radius:14px; font-size:16px; margin-bottom:18px; background:white; }
+    .card { background:white; border-radius:20px; padding:14px; box-shadow:0 6px 24px #1118270d; }
+    .photo { height:230px; border-radius:15px; background:linear-gradient(145deg,#f8dce4,#e8a9bc); display:flex; align-items:center; justify-content:center; color:#7e4557; font-size:68px; }
+    .tag { display:inline-block; margin-top:14px; padding:6px 10px; border-radius:20px; background:#f1f2f4; color:#555; font-size:12px; }
+    h2 { margin:12px 0 6px; font-size:22px; }
+    .price { font-size:27px; font-weight:700; margin:8px 0 12px; }
+    .details { color:#555d6b; line-height:1.8; font-size:14px; }
+    .button { display:block; text-align:center; text-decoration:none; background:#171923; color:white; padding:15px; border-radius:13px; margin-top:16px; font-weight:700; }
+    .empty { display:none; text-align:center; padding:24px; color:#6b7280; }
+    footer { text-align:center; color:#6b7280; font-size:12px; margin:24px 0 0; line-height:1.6; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header><h1>TEHNOS</h1><p>Каталог техники · Москва</p></header>
+    <input class="search" id="search" type="search" placeholder="Поиск по каталогу" aria-label="Поиск по каталогу">
+    <main>
+      <article class="card" data-search="iphone 13 pink 128 gb розовый б у">
+        <div class="photo" aria-label="Фото товара добавим позже">📱</div>
+        <span class="tag">Б/у · Хорошее состояние</span>
+        <h2>iPhone 13 Pink</h2>
+        <div class="price">22 999 ₽</div>
+        <div class="details">Память: 128 GB<br>Аккумулятор: 77%<br>Внешний вид: хороший</div>
+        <a class="button" href="https://t.me/TehnosShopBot">Уточнить наличие</a>
+      </article>
+      <div class="empty" id="empty">Ничего не найдено</div>
+    </main>
+    <footer>TEHNOS · Москва<br>ТЦ «Савёловский», павильон П-60</footer>
+  </div>
+  <script>
+    const tg = window.Telegram && window.Telegram.WebApp;
+    if (tg) { tg.ready(); tg.expand(); }
+    const search = document.getElementById('search');
+    const card = document.querySelector('.card');
+    const empty = document.getElementById('empty');
+    search.addEventListener('input', () => {
+      const match = card.dataset.search.includes(search.value.trim().toLowerCase());
+      card.style.display = match ? '' : 'none';
+      empty.style.display = match ? 'none' : 'block';
+    });
+  </script>
+</body>
+</html>
